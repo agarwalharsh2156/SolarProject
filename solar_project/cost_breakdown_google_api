@@ -1,0 +1,15 @@
+The Cost Breakdown (Per Detection)We are assuming the following flow for 1 Detection:
+Map Load: User opens page (Dynamic Map).
+Manual Search: User types address -> You send 1 request to Geocoding API (Forward).
+Refinement: User drags map -> You wait 3s -> You send 1 request to Geocoding API (Reverse) to get the address.
+Analysis: User clicks button -> You send 1 request to Static Maps API.
+Total API Calls per Detection: 2 Geocoding calls + 1 Static Map call.
+
+Cost Table (Global Standard vs. India Pricing)Note: Since you are in India (based on your profile), you likely qualify for "Google Maps Platform India" pricing, which is significantly cheaper.
+Service     Calls per Detection     Cost (Global Standard)      Cost (India Specific SKU)
+Geocoding API       2       $0.010 ($5.00 / 1000)       $0.003 ($1.50 / 1000)
+Static Maps API     1       $0.002 ($2.00 / 1000)       $0.0006 ($0.60 / 1000)
+TOTAL Cost      3 calls     $0.012 (₹1.08 INR)      $0.0036 (₹0.32 INR)
+
+
+2. The Free Limit (Monthly Capacity)Under the new 2025 rules, you get specific free quotas for each API every month.Geocoding: First 10,000 requests are FREE (Global) / 70,000 (India).Static Maps: First 10,000 requests are FREE (Global) / 70,000 (India).How many detections can you do for $0.00?Global Account: ~5,000 detections/month (Limited by Geocoding: 2 calls per detection).India Account: ~35,000 detections/month.
